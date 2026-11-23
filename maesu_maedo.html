@@ -444,6 +444,7 @@ const CONFIG = {
   galleryUrl: "maesu_maedo_gallery.html",   // 이미지 갤러리 주소
   // 이미지 주소 (클라우드플레어 R2, taco 버킷의 주식 폴더)
   imageBase: "https://taco.me.uk/주식/",
+  imageVersion: 2,              // ← 이미지를 같은 이름으로 다시 올리면 숫자 하나 올리기
   images: {
     cover: "표지.png",            // ← 표지 파일 이름으로 바꾸기
     su:    "마이수_인사.png",
@@ -482,7 +483,7 @@ const $ = s => document.querySelector(s);
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function setImg(img, key){
-  img.src = CONFIG.imageBase + encodeURIComponent(CONFIG.images[key]);
+  img.src = CONFIG.imageBase + encodeURIComponent(CONFIG.images[key]) + "?v=" + CONFIG.imageVersion;
   img.onerror = () => {
     const ph = document.createElement("div");
     ph.className = "ph"; ph.textContent = img.alt || key;
