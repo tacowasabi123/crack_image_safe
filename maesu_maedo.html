@@ -168,6 +168,16 @@
   .day.night time{color:#9EBBFF}
   .skip.dst{margin-top:10px}
 
+  /* 장이 쉬는 날 */
+  .offday{margin:28px 0 8px;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 22px 18px}
+  .offday h3{font-size:18px;font-weight:800;margin-bottom:4px}
+  .offday-desc{font-size:14.5px;color:#4A5468;margin-bottom:14px}
+  .offday ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;padding:0;margin:0}
+  .offday li{font-size:14px;color:#4A5468;line-height:1.5}
+  .offday li b{display:block;font-size:15px;color:var(--ink);margin-bottom:2px}
+  @media (max-width:760px){.offday ul{grid-template-columns:1fr 1fr}}
+  @media (max-width:480px){.offday ul{grid-template-columns:1fr}}
+
   /* 하루 흐름 */
   .day{display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
   @media (prefers-reduced-motion: reduce){.flip .face{transition:none}}
@@ -255,7 +265,7 @@
     <div class="wrap">
       <div>
         <h1><span class="sell">허접 개미의 계좌를</span><span class="buy">1년 안에 살려 드립니다</span></h1>
-        <p class="lead">수익률 하위 1% 고객님께 크랙증권이 시험 제작한 투자 비서 안드로이드 두 명을 보내 드립니다. 하나는 사라고 하고, 하나는 팔라고 합니다.</p>
+        <p class="lead">수익률 하위 1% 고객님께 크랙증권이 시험 제작한 투자 비서 안드로이드 두 명을 보내 드립니다. 하나는 물타자고 하고, 하나는 손절하자고 합니다.</p>
         <div class="noti" role="group" aria-label="크랙증권 알림">
           <div class="noti-head"><span>크랙증권</span><span>방금</span></div>
           <p>수익률 개선 프로젝트 'AI 투자 비서 베타 테스트'에 참여하시겠습니까?</p>
@@ -296,11 +306,11 @@
           <div class="side-label"><strong class="down">매도</strong><small>매도가키</small></div>
           <button class="portrait" data-open="do" aria-label="마이도 소개 열기"><img data-src="do" alt="안경을 밀어 올리며 내려다보는 마이도"><span class="hint">소개 보기</span></button>
           <p class="name">마이도</p>
-          <p class="quote">"이걸 여태 들고 있었어? 허접~ 허접 개미~"</p>
+          <p class="quote">"푸흡, 이걸 여태 들고 있었어? 허접~ 허접 개미~♡"</p>
           <dl class="facts">
-            <dt>성격</dt><dd>확률을 소수점까지 읊는 냉소적인 리스크 관리형</dd>
+            <dt>성격</dt><dd>손절 타이밍은 정확한데, 설명보다 약 올리기에 더 열심인 깐족이</dd>
             <dt>좋아하는 것</dt><dd>인버스, 농신 같은 방어주, 칼손절</dd>
-            <dt>입버릇</dt><dd>거봐, 내가 뭐랬어?</dd>
+            <dt>입버릇</dt><dd>거봐~ 내가 뭐랬어?</dd>
           </dl>
         </article>
       </div>
@@ -368,7 +378,7 @@
         <div class="day face front" aria-hidden="false">
           <div><time>08:30</time><h3>장 전 브리핑</h3><p>오늘의 뉴스 한두 개와 정반대인 두 사람의 의견을 듣습니다.</p></div>
           <div><time>09:00</time><h3>장 시작</h3><p>시세가 움직이고 이벤트가 터집니다. 사거나 팔거나, 버팁니다.</p></div>
-          <div><time>15:30</time><h3>장 마감</h3><p>오늘의 손익을 정산합니다. 주말과 휴장일에는 집에서의 일상이 이어집니다.</p></div>
+          <div><time>15:30</time><h3>장 마감</h3><p>오늘의 손익을 정산합니다. 한쪽은 웃고, 한쪽은 우깁니다.</p></div>
         </div>
         <div class="day face back night" aria-hidden="true">
           <div><time>18:00</time><h3>프리마켓 브리핑</h3><p>저녁을 먹으며 엠비디아와 테슬나의 장 전 시세를 확인합니다. 마이수 눈이 벌써 반짝입니다.</p></div>
@@ -378,6 +388,19 @@
       </div>
       <p class="skip dst" id="dstNote" hidden>3월 둘째 주부터 11월 첫째 주까지는 서머타임이라 미국장 시간이 한 시간씩 빨라집니다(프리마켓 17:00, 정규장 22:30, 마감 05:00).</p>
       <p class="skip">시간은 <code>다음 날</code> <code>일주일 넘겨</code> <code>한 달 넘겨</code>처럼 말하면 그동안의 등락을 요약해서 넘어갑니다.</p>
+
+      <div class="offday">
+        <h3>장이 쉬는 날</h3>
+        <p class="offday-desc">주말과 휴장일에는 차트 대신 집안 일상이 이어집니다.</p>
+        <ul>
+          <li><b>장보기</b>카트는 마이수가 밀고, 영수증은 마이도가 검사합니다.</li>
+          <li><b>비 오는 날</b>마이수는 소파에서 뒹굴고, 마이도는 창밖을 보며 책을 읽습니다.</li>
+          <li><b>야식</b>치킨이냐 라면이냐로 또 매수·매도 싸움이 납니다.</li>
+          <li><b>팝콘 영화</b>셋이 소파에 붙어 앉아 영화를 봅니다.</li>
+          <li><b>게임 대결</b>마이도가 지면 한동안 말을 안 겁니다.</li>
+          <li><b>수익 난 날</b>마이수가 인증 셀카부터 찍자고 조릅니다.</li>
+        </ul>
+      </div>
 
       <div class="year" aria-label="1년 동안의 주요 이벤트">
         <div class="m hot"><b>1월</b><span>테스트 시작, 1월 효과</span></div>
@@ -475,8 +498,8 @@ const PEOPLE = {
       info:[["외형","붉은 장발 하이 포니테일, 붉은 눈, 송곳니"],["성격","하이텐션 낙관론자. 오르면 불타기, 떨어지면 물타기"],["좋아하는 것","레버리지, 테마주, 엠비디아, 떡상테크"],["약점","손실이 나면 눈을 피하며 조정이라고 우긴다. 크게 물리면 진심으로 기가 죽는다"],["기계 티","흥분하면 과열돼서 머리에서 김이 난다"]],
       lines:["짜잔~! 크랙증권 투자 비서 매수가키, 마이수 등장! 너 부자 만들어 줄게♡","가즈아! 지금 안 사면 평생 후회해!","이, 이건 조정이야. 조정! 진짜야!"]},
   do:{name:"마이도",tag:"매도가키, 매도 성향 투자 비서",img:"doPop",color:"var(--down)",
-      info:[["외형","짙은 남색 트윈테일과 파란 브릿지, 일자 앞머리, 얇은 검은 안경"],["성격","확률과 데이터로 말하는 냉소적인 리스크 관리형. 손절은 칼같다"],["좋아하는 것","인버스, 농신 같은 방어주"],["약점","수익이 나면 분해서 인정을 못 한다. 사실은 계좌가 녹는 걸 누구보다 걱정한다"],["기계 티","분석할 때 눈에 파란 빛이 스친다"]],
-      lines:["매도가키, 마이도. 인사는 됐고, 계좌부터 볼게.","거봐, 내가 뭐랬어? 허접~ 허접 개미~","…수익 났네. 운이야, 운."]},
+      info:[["외형","짙은 남색 트윈테일과 파란 브릿지, 일자 앞머리, 얇은 검은 안경"],["성격","데이터와 손절 타이밍은 정확하지만, 설명보다 놀리는 데 더 열심이다. 자기가 맞히면 끝까지 우려먹는다"],["좋아하는 것","인버스, 농신 같은 방어주"],["버릇","할 말 있을 땐 안경을 쓱 밀어 올리고, 약 올릴 땐 트윈테일 끝을 손가락으로 빙빙 돌린다"],["약점","수익이 나면 분해서 깐족거림이 두 배가 된다. 사실은 계좌가 녹는 걸 누구보다 걱정한다"],["기계 티","하락을 맞히면 눈에 파란 빛이 스치며 확률을 소수점까지 들먹인다"]],
+      lines:["매도가키 마이도야~ 푸흡, 이게 계좌야? 허접~ 허접 개미~♡","하락 확률 87.3%였는데~? 거봐, 내가 뭐랬어?","어머~ 수익 났네? 소 뒷걸음질 치다 쥐 잡았나 봐~"]},
 };
 
 const $ = s => document.querySelector(s);
