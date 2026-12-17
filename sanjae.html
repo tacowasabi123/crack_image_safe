@@ -197,7 +197,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <a class="logo eul" href="#top">산업재해</a>
     <nav aria-label="구역">
       <a href="#grudge">원념</a><a href="#sites">업장</a><a href="#agents">요원</a><a href="#form">신고서</a><a href="#go">출근</a>
-      <button id="snd" class="led" aria-pressed="false">경보음 꺼짐</button>
+      <button id="snd" class="led" aria-pressed="false">소리 꺼짐</button>
     </nav>
   </div>
   <div class="bar" id="bar"></div>
@@ -286,14 +286,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="wrap">
     <h2>첫 점검은<br>병원입니다</h2>
     <p>사수가 기다리고 있습니다. 서류는 가면서 적으셔도 됩니다.</p>
-    <a class="btn" id="crack" href="https://crack.wrtn.ai/">크랙에서 출근하기</a>
+    <a class="btn" id="crack" href="https://share.crack.wrtn.ai/9gcjgy7">크랙에서 출근하기</a>
   </div>
 </section>
 
 <footer><div class="wrap"><span>이 문서는 특수산업재해조사과 내부 열람용입니다.</span><span>크랙 스토리 『산업재해』</span></div></footer>
 
 <script>
-var CRACK_URL=''; // 크랙 스토리 주소를 넣으면 '크랙에서 출근하기' 버튼이 그 주소로 연결됩니다
+var CRACK_URL='https://share.crack.wrtn.ai/9gcjgy7'; // 크랙 스토리 주소를 넣으면 '크랙에서 출근하기' 버튼이 그 주소로 연결됩니다
 if(CRACK_URL)document.getElementById('crack').href=CRACK_URL;
 var P='images/산업재해/';
 var $=function(s){return document.querySelector(s)};
@@ -303,13 +303,23 @@ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 var T=['<b>경보</b> 병원 업장 징후 관찰 중','전 업장 정기 현장 점검 진행 중','경찰서 업장 중급 출현 기록','<b>열람 제한</b> 특급 개체 기록','신규 임용자 1명 발령'];
 var th=T.map(function(t){return '<span>'+t+'</span>'}).join('');$('#tick').innerHTML=th+th+th+th;
 
-/* 소리 */
-var AC=null,sndOn=false;
-function tone(f,d,type,vol){if(!sndOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+/* 소리: 배경 음악(48초 반복)과 효과음 */
+var AC=null,sndOn=false,bgmGain=null,bgmStarted=false,bgmEl=null,alarmBuf=null;
+function ctx(){AC=AC||new(window.AudioContext||window.webkitAudioContext)();return AC}
+function tone(f,d,type,vol){if(!sndOn)return;try{var c=ctx(),o=c.createOscillator(),g=c.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.04,c.currentTime);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+d)}catch(e){}}
 function blip(){tone(880,.07)}
 function thud(){tone(70,.25,'sine',.35)}
-function alarm(){tone(620,.22,'sawtooth',.05);setTimeout(function(){tone(470,.3,'sawtooth',.05)},230)}
-$('#snd').onclick=function(){sndOn=!sndOn;this.setAttribute('aria-pressed',sndOn);this.textContent=sndOn?'경보음 켜짐':'경보음 꺼짐';blip()};
+function load(url){return fetch(url).then(function(r){return r.arrayBuffer()}).then(function(b){return new Promise(function(ok,no){ctx().decodeAudioData(b,ok,no)})})}
+function startBgm(){
+  if(bgmStarted)return;bgmStarted=true;
+  load('audio/bgm.mp3').then(function(buf){var c=ctx(),src=c.createBufferSource();src.buffer=buf;src.loop=true;src.loopStart=.5;src.loopEnd=48.5;
+    bgmGain=c.createGain();bgmGain.gain.value=0;src.connect(bgmGain);bgmGain.connect(c.destination);src.start(0,.5);fade()})
+  .catch(function(){bgmEl=new Audio('audio/bgm.mp3');bgmEl.loop=true;bgmEl.volume=.7;if(sndOn)bgmEl.play().catch(function(){})});
+  load('audio/alarm.mp3').then(function(b){alarmBuf=b}).catch(function(){});
+}
+function fade(){if(bgmGain){var c=ctx();bgmGain.gain.cancelScheduledValues(c.currentTime);bgmGain.gain.setTargetAtTime(sndOn?.8:0,c.currentTime,.5)}if(bgmEl){if(sndOn)bgmEl.play().catch(function(){});else bgmEl.pause()}}
+function alarm(){if(!sndOn)return;try{if(alarmBuf){var c=ctx(),s=c.createBufferSource(),g=c.createGain();s.buffer=alarmBuf;g.gain.value=.55;s.connect(g);g.connect(c.destination);s.start()}else{var el=new Audio('audio/alarm.mp3');el.volume=.55;el.play().catch(function(){})}}catch(e){}}
+$('#snd').onclick=function(){sndOn=!sndOn;this.setAttribute('aria-pressed',sndOn);this.textContent=sndOn?'소리 켜짐':'소리 꺼짐';try{ctx().resume()}catch(e){}startBgm();fade();blip()};
 
 /* 원념 장면 */
 var W=['늦장','불친절','세금 도둑','간호사 주제에','사이비','헌금 강요','짭새','늦장 출동','냄새','시끄럽다','더럽다','선생 주제에','아동학대','민원','무능','강압 전도'];
