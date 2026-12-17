@@ -3,231 +3,379 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>산업재해 특수산업재해조사과</title>
+<title>산업재해 | 특수산업재해조사과</title>
 <meta property="og:title" content="산업재해 - 고용노동부 특수산업재해조사과">
 <meta property="og:image" content="images/산업재해/표지.webp">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=IBM+Plex+Sans+KR:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#D6E2DA;}
-a{color:#1F2A3A;}a:hover{color:#B3261E;}
-@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.sj-ticker{animation:ticker 28s linear infinite;}
-@media (prefers-reduced-motion: reduce){.sj-ticker{animation:none;}}
-button:focus-visible,a:focus-visible{outline:3px solid #F2C230;outline-offset:3px;}
-</style>
+@font-face{font-family:Eul;src:url(fonts/eul.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Galmuri11;src:url(fonts/galmuri.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Pap;src:url(fonts/pap.woff2) format("woff2");font-display:swap}
+:root{--bg:#111614;--panel:#1B2321;--line:#2E3A36;--paper:#EFEBDD;--ink:#1F2A3A;--yel:#F2C230;--red:#E8402F;--tx:#D3DED7;--dim:#84948B}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"IBM Plex Sans KR",sans-serif;font-size:17px;line-height:1.7;word-break:keep-all;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.led{font-family:Galmuri11,"IBM Plex Sans KR",monospace;letter-spacing:.02em}
+.pap{font-family:Pap,"IBM Plex Sans KR",sans-serif;font-weight:400}
+.eul{font-family:Eul,Pap,sans-serif;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 
+/* 상단 */
+header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(17,22,20,.86);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:16px}
+.logo{font-size:26px;color:var(--red);text-decoration:none;line-height:1}
+nav{display:flex;gap:4px;align-items:center}
+nav a{text-decoration:none;font-size:15px;padding:8px 12px;color:var(--dim);border-bottom:2px solid transparent}
+nav a.on{color:var(--yel);border-color:var(--yel)}
+nav a:hover{color:#fff}
+#snd{background:none;border:1px solid var(--line);color:var(--dim);font-size:12px;padding:6px 10px;margin-left:8px}
+#snd[aria-pressed=true]{color:var(--yel);border-color:var(--yel)}
+.bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--red);width:0}
+
+/* 전광판 */
+.ticker{overflow:hidden;white-space:nowrap;background:#0A0D0C;border-block:1px solid var(--line);color:#FFB23E;font-size:15px;padding:9px 0;position:relative;text-shadow:0 0 8px rgba(255,160,40,.7)}
+.ticker:after{content:"";position:absolute;inset:0;background:radial-gradient(circle,transparent 42%,#0A0D0C 46%) 0 0/4px 4px;opacity:.55;pointer-events:none}
+.ticker div{display:inline-block;animation:tick 40s linear infinite}
+.ticker span{margin-right:64px}.ticker b{color:#FF5A46;font-weight:400}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* 첫 화면 */
+#top{min-height:100vh;padding-top:58px;display:flex;flex-direction:column;position:relative;background:
+ linear-gradient(180deg,rgba(17,22,20,0) 60%,var(--bg)),
+ repeating-linear-gradient(90deg,rgba(255,255,255,.018) 0 1px,transparent 1px 120px),
+ radial-gradient(ellipse 70% 50% at 30% 0,#24302C,var(--bg))}
+.hero{flex:1;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;padding-block:48px}
+.floor{color:var(--dim);font-size:14px;margin-bottom:10px}
+.title{font-size:clamp(88px,15.5vw,236px);line-height:.92;color:var(--red);margin:0 0 26px -6px;text-shadow:0 0 42px rgba(232,64,47,.35);animation:flick 7s infinite}
+@keyframes flick{0%,91%,95%,100%{opacity:1}92%{opacity:.55}93%{opacity:1}94%{opacity:.7}}
+.hero p.big{font-size:clamp(21px,2.3vw,30px);line-height:1.5;color:#fff;margin:0 0 14px;max-width:21em}
+.hero p.sm{color:var(--dim);max-width:34em;margin:0 0 34px}
+.btn{display:inline-block;background:var(--yel);color:var(--ink);font-family:Pap,sans-serif;font-size:18px;padding:13px 26px;text-decoration:none;border:none}
+.btn:hover{background:#fff}
+.btn.ghost{background:none;color:var(--tx);border:1px solid var(--line);margin-left:10px}
+.btn.ghost:hover{border-color:var(--yel);color:var(--yel);background:none}
+.poster{position:relative;transform:rotate(2.2deg);justify-self:center;max-width:380px;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.poster:before,.poster:after{content:"";position:absolute;width:96px;height:30px;background:rgba(242,194,48,.75);top:-14px;left:-26px;transform:rotate(-38deg);z-index:2}
+.poster:after{left:auto;right:-26px;transform:rotate(38deg)}
+.stripe{height:18px;background:repeating-linear-gradient(-45deg,var(--yel) 0 22px,#141414 22px 44px)}
+
+/* 구역 공통 */
+section{position:relative}
+.sec{padding:140px 0 120px}
+.kick{color:var(--yel);font-size:14px;margin:0 0 14px}
+h2{font-family:Pap,sans-serif;font-weight:400;font-size:clamp(44px,7vw,104px);line-height:1.05;margin:0 0 26px;color:#F4F1E6;letter-spacing:-.02em}
+.lead{font-size:19px;max-width:36em;color:var(--tx);margin:0}
+
+/* 원념 스크롤 장면 */
+#grudge{height:440vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:flex-start;padding-top:17vh}
+.pile{position:absolute;inset:0;pointer-events:none}
+.pile span{font-size:calc(var(--s)*1px);position:absolute;font-family:Pap,sans-serif;white-space:nowrap;color:#5B211B;opacity:0;transform:translateY(-110vh) rotate(var(--r));transition:transform .9s cubic-bezier(.3,1.3,.5,1),opacity .3s,color .8s}
+.pile span.in{opacity:1;transform:translateY(0) rotate(var(--r))}
+.stage.s3 .pile span.in{color:#8C2A20}
+.stage .wrap{position:relative;z-index:2;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.copy{position:relative;min-height:330px}
+.copy>div{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:.5s;pointer-events:none}
+.copy>div.on{opacity:1;transform:none}
+.copy .tag{display:inline-block;font-family:Pap,sans-serif;font-size:20px;background:var(--yel);color:var(--ink);padding:2px 14px;margin-bottom:16px}
+.copy .tag.r{background:var(--red);color:#fff}
+.copy h3{font-family:Pap,sans-serif;font-weight:400;font-size:clamp(38px,5.2vw,76px);line-height:1.08;margin:0 0 20px;color:#F4F1E6}
+.copy p{margin:0;font-size:19px;max-width:26em;text-shadow:0 0 10px var(--bg),0 0 10px var(--bg)}
+.frame{position:relative;aspect-ratio:1;max-height:50vh;justify-self:center;width:100%;max-width:560px;border:1px solid var(--line);background:#0A0D0C}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s}
+.frame img.on{opacity:1}
+.frame .none{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:15px;transition:.5s}
+.frame:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);pointer-events:none}
+.stage.s3 .frame{border-color:var(--red);animation:shake .28s steps(2) infinite}
+@keyframes shake{50%{transform:translate(2px,-1px)}}
+.gauge{position:absolute;left:28px;right:28px;top:86px;z-index:3;display:flex;gap:16px;align-items:center;font-size:14px;color:#FFB23E}
+.gauge i{flex:1;height:8px;background:#0A0D0C;border:1px solid var(--line);position:relative}
+.gauge i b{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#FFB23E,var(--red));width:0}
+
+/* 업장 */
+#sites{background:linear-gradient(var(--bg),#0D1110)}
+.sites{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;margin-top:56px;align-items:start}
+.map{position:relative;border:1px solid var(--line);background:#000}
+.map img{width:100%;filter:saturate(.55) brightness(.72) contrast(1.1)}
+.map:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,22,20,.15),rgba(17,22,20,.5)),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.pin{position:absolute;transform:translate(-50%,-50%);z-index:2;background:none;border:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
+.pin i{width:16px;height:16px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 0 rgba(242,194,48,.7);animation:ping 2s infinite}
+.pin span{font-size:13px;background:rgba(10,13,12,.85);padding:2px 8px;border:1px solid var(--line);white-space:nowrap}
+.pin.on i{background:var(--red);animation:none;box-shadow:0 0 0 7px rgba(232,64,47,.3)}
+.pin.on span{background:var(--red);border-color:var(--red)}
+@keyframes ping{70%{box-shadow:0 0 0 14px rgba(242,194,48,0)}100%{box-shadow:0 0 0 0 rgba(242,194,48,0)}}
+.rec .no{color:var(--dim);font-size:14px}
+.rec .nm{font-size:clamp(64px,8vw,118px);line-height:1;color:var(--red);margin:4px 0 6px}
+.rec .job{color:var(--dim);margin-bottom:22px}
+.plate{background:var(--yel);color:#141414;padding:16px 20px 18px;border:3px solid #141414;outline:3px solid var(--yel);margin:3px 3px 26px}
+.plate small{display:block;font-size:13px;font-weight:700;margin-bottom:2px}
+.plate b{font-family:Pap,sans-serif;font-weight:400;font-size:25px;line-height:1.3}
+.rec dl{display:grid;grid-template-columns:86px 1fr;gap:10px 16px;margin:0 0 24px;font-size:16px}
+.rec dt{color:var(--dim)}.rec dd{margin:0}
+.chips span{display:inline-block;border:1px solid #6B2A22;color:#FF8A78;padding:1px 10px;margin:0 6px 6px 0;font-size:15px}
+.shot{display:flex;gap:16px;align-items:center;border-top:1px solid var(--line);padding-top:20px}
+.shot img{width:128px;height:128px;object-fit:cover;border:1px solid var(--line)}
+.shot div{font-size:14px;color:var(--dim)}.shot b{display:block;color:var(--red);font-weight:400;font-size:15px}
+
+/* 요원 */
+.agents{display:flex;gap:6px;height:620px;margin-top:56px}
+.ag{flex:1;min-width:0;position:relative;overflow:hidden;border:none;padding:0;text-align:left;color:#fff;background:#000 center/cover;transition:flex .55s cubic-bezier(.2,.8,.2,1);filter:grayscale(.85) brightness(.6)}
+.ag.on{flex:5.2;filter:none}
+.ag:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 30%,rgba(10,13,12,.94) 82%)}
+.ag .v{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);writing-mode:vertical-rl;font-family:Pap,sans-serif;font-size:24px;letter-spacing:.08em;white-space:nowrap;transition:opacity .2s}
+.ag.on .v{opacity:0}
+.ag .in{position:absolute;left:34px;right:34px;bottom:30px;opacity:0;transform:translateY(16px);transition:.4s .15s;min-width:420px}
+.ag.on .in{opacity:1;transform:none}
+.ag .q{font-size:22px;line-height:1.45;margin-bottom:16px;max-width:19em}
+.ag .n{font-family:Pap,sans-serif;font-size:58px;line-height:1}
+.ag .r{color:var(--yel);font-size:15px;margin:8px 0 14px}
+.ag .p{display:grid;grid-template-columns:60px 1fr;gap:4px 14px;font-size:15px;border-top:1px solid rgba(255,255,255,.25);padding-top:12px;max-width:30em}
+.ag .p span{color:var(--dim)}
+
+/* 신고서 */
+#form{background:#0D1110;overflow:hidden}
+.desk{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.paper{background:var(--paper);color:var(--ink);padding:34px 36px 30px;position:relative;transform:rotate(-1.2deg);box-shadow:0 26px 50px rgba(0,0,0,.55)}
+.paper h3{font-family:Pap,sans-serif;font-weight:400;text-align:center;font-size:32px;letter-spacing:.35em;margin:0 0 6px;padding-left:.35em}
+.paper .sub{text-align:center;font-size:13px;color:#6C6A5E;margin-bottom:20px}
+.paper label{display:grid;grid-template-columns:104px 1fr;border-top:2px solid var(--ink);align-items:stretch}
+.paper label:last-of-type{border-bottom:2px solid var(--ink)}
+.paper label span{background:#DDD9C9;padding:13px 14px;font-weight:700;font-size:15px;border-right:2px solid var(--ink)}
+.paper input{border:none;background:none;padding:11px 14px;font:inherit;font-size:18px;color:#27418C;font-weight:700;width:100%;min-width:0}
+.paper input::placeholder{color:#A6A392;font-weight:400;font-size:15px}
+.paper .row{display:flex;gap:10px;margin-top:20px;align-items:center}
+.paper .btn{background:var(--ink);color:#fff;font-size:16px;padding:11px 20px}
+.paper .btn:hover{background:var(--red)}
+.paper .msg{font-size:14px;color:#6C6A5E}
+.stamp{position:absolute;right:26px;top:18px;width:112px;height:112px;border:6px solid #B3261E;border-radius:50%;color:#B3261E;font-family:Pap,sans-serif;font-size:32px;display:flex;align-items:center;justify-content:center;transform:rotate(-14deg) scale(2.4);opacity:0;pointer-events:none}
+.stamp.hit{animation:hit .35s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes hit{to{transform:rotate(-14deg) scale(1);opacity:.85}}
+.out{margin-top:16px;background:#fff;border:1px dashed #8D8A7B;padding:12px 14px;font-size:15px;white-space:pre-wrap;display:none}
+
+/* 끝 */
+#go{padding:150px 0 130px;text-align:center}
+#go h2{font-size:clamp(40px,6vw,86px)}
+#go p{color:var(--dim);margin:0 auto 34px;max-width:30em}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--dim);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:860px){
+ body{font-size:16px}
+ nav a{display:none}
+ .hero{grid-template-columns:1fr;gap:36px}.poster{max-width:250px}
+ .btn.ghost{margin:10px 0 0}
+ .sec{padding:96px 0 84px}
+ .stage .wrap{grid-template-columns:1fr;gap:20px;padding-top:124px}
+ .frame{order:-1;max-height:30vh;max-width:30vh}
+ .pile span{font-size:calc(var(--s)*.5px)}
+ .pile{height:100%;transform-origin:bottom;opacity:.75}
+ .stage{padding-top:0}
+ .copy{min-height:250px}.copy p{font-size:16px}
+ .sites,.desk{grid-template-columns:1fr;gap:34px}
+ .pin span{font-size:11px;padding:1px 5px}
+ .agents{flex-direction:column;height:auto}
+ .ag{flex:none;height:64px}.ag.on{flex:none;height:500px}
+ .ag .v{writing-mode:horizontal-tb;left:20px;transform:none;bottom:17px;font-size:20px}
+ .ag .in{left:20px;right:20px;min-width:0}.ag .n{font-size:44px}.ag .q{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .ticker div,.title,.pin i,.stage.s3 .frame{animation:none}
+ .pile span,.copy>div,.ag,.ag .in,.frame img{transition:none}
+}
+</style>
 </head>
 <body>
 
-<div style="font-family: 'IBM Plex Sans KR', sans-serif; color: #1F2A3A; background: #D6E2DA; min-height: 100vh; word-break: keep-all; overflow-wrap: break-word;">
+<header>
+  <div class="wrap">
+    <a class="logo eul" href="#top">산업재해</a>
+    <nav aria-label="구역">
+      <a href="#grudge">원념</a><a href="#sites">업장</a><a href="#agents">요원</a><a href="#form">신고서</a><a href="#go">출근</a>
+      <button id="snd" class="led" aria-pressed="false">경보음 꺼짐</button>
+    </nav>
+  </div>
+  <div class="bar" id="bar"></div>
+</header>
 
-  <header style="background: #1F2A3A; color: #E8EFEA;">
-    <div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
-      <button onclick="go('home')" data-nav="home" aria-label="처음 화면으로" style="font-family: inherit; cursor: pointer; border: none; background: transparent; color: #E8EFEA; padding: 0; display: flex; align-items: center; gap: 12px;">
-        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><polygon points="17,3 32,30 2,30" fill="#F2C230"></polygon><rect x="15.5" y="12" width="3" height="10" fill="#1F2A3A"></rect><rect x="15.5" y="24" width="3" height="3" fill="#1F2A3A"></rect></svg>
-        <span style="font-weight: 700; font-size: 16px;">고용노동부 특수산업재해조사과</span>
-      </button>
-      <nav aria-label="주 메뉴" style="display: flex; flex-wrap: wrap; gap: 2px;">
-        <button onclick="go('tiers')" data-nav="tiers" style="font-family: inherit; cursor: pointer; border: none; background: transparent; color: #E8EFEA; padding: 12px 14px; font-size: 15px; border-radius: 3px;">업괴 등급</button>
-        <button onclick="go('map')" data-nav="map" style="font-family: inherit; cursor: pointer; border: none; background: transparent; color: #E8EFEA; padding: 12px 14px; font-size: 15px; border-radius: 3px;">업장 지도</button>
-        <button onclick="go('org')" data-nav="org" style="font-family: inherit; cursor: pointer; border: none; background: transparent; color: #E8EFEA; padding: 12px 14px; font-size: 15px; border-radius: 3px;">조직도</button>
-      </nav>
+<section id="top">
+  <div class="ticker led" aria-hidden="true"><div id="tick"></div></div>
+  <div class="wrap hero">
+    <div>
+      <div class="floor led">고용노동부 본청 지하 2층 / 특수산업재해조사과</div>
+      <h1 class="title eul">산업재해</h1>
+      <p class="big">세상은 그 죽음을 평범한 산업재해로 기록합니다. 진짜 원인을 아는 부서는 여기 하나뿐입니다.</p>
+      <p class="sm">엘리베이터에는 이 층 버튼이 없습니다. 지하 주차장 방화문 뒤 계단으로 내려오세요. 오늘부터 당신이 일곱 번째입니다.</p>
+      <a class="btn" href="#grudge">계단으로 내려가기</a><a class="btn ghost" href="#form">긍지 신고서 쓰기</a>
     </div>
-  </header>
+    <div class="poster"><img src="images/산업재해/표지.webp" alt="산업재해 표지" width="832" height="1216"></div>
+  </div>
+  <div class="stripe"></div>
+</section>
 
-  <section data-page="home" style="display: none; padding: 48px 24px 72px;">
-    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch;">
-      <div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 28px;">
-        <div style="background: #24302E; border: 10px solid #3A4744; border-radius: 6px; box-shadow: inset 0 0 0 2px #151D1C; overflow: hidden;">
-          <div style="border-bottom: 2px solid #151D1C; padding: 10px 0; overflow: hidden; white-space: nowrap; background-image: radial-gradient(circle, #2E3B38 1.2px, transparent 1.6px); background-size: 6px 6px;">
-            <div class="sj-ticker" style="display: inline-block; font-family: 'Black Han Sans', sans-serif; font-size: 20px; color: #F2C230; letter-spacing: 0.04em;">
-              <span style="padding-right: 64px;">현재 경보 병원 업장 징후 관찰 중</span><span style="padding-right: 64px;">전 업장 정기 현장 점검 진행 중</span><span style="padding-right: 64px;">경찰서 업장 중급 출현 기록</span><span style="padding-right: 64px;">특급 개체 기록 열람 제한</span>
-              <span style="padding-right: 64px;">현재 경보 병원 업장 징후 관찰 중</span><span style="padding-right: 64px;">전 업장 정기 현장 점검 진행 중</span><span style="padding-right: 64px;">경찰서 업장 중급 출현 기록</span><span style="padding-right: 64px;">특급 개체 기록 열람 제한</span>
-            </div>
-          </div>
-          <div style="padding: clamp(20px, 4vw, 36px) clamp(16px, 4vw, 32px) clamp(24px, 5vw, 44px); background-image: radial-gradient(circle, #2E3B38 1.4px, transparent 1.9px); background-size: 6px 6px;">
-            <h1 style="margin: 0; white-space: nowrap; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: clamp(52px, 16vw, 176px); line-height: 1.05; letter-spacing: 0.02em; background-image: radial-gradient(circle, #FF5A4D 1.6px, transparent 2.1px), linear-gradient(rgba(255, 74, 61, 0.45), rgba(255, 74, 61, 0.45)); background-size: 5px 5px, 100% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 8px rgba(255, 74, 61, 0.6));">산업재해</h1>
-          </div>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 16px; max-width: 620px;">
-          <p style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-size: clamp(24px, 6vw, 30px); line-height: 1.4;">직업에 쏟아진 원망은 사라지지 않는다. 쌓여서, 형체를 얻는다.</p>
-          <p style="margin: 0; font-size: 17px; line-height: 1.8; color: #3B4A55;">그 형체를 업괴라 부르고, 업괴가 만든 영역을 업장이라 부른다. 업장 안에서는 그 직업의 규칙이 법칙이 된다. 세상은 피해를 평범한 산업재해로 기록하고, 진짜 원인을 아는 곳은 이 부서 하나뿐이다.</p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 8px;">
-            <button onclick="go('map')" data-nav="map" style="font-family: inherit; cursor: pointer; border: none; background: #1F2A3A; color: #E8EFEA; padding: 14px 22px; font-weight: 700; font-size: 15px; border-radius: 4px;">업장 지도 열람</button>
-            <button onclick="go('org')" data-nav="org" style="font-family: inherit; cursor: pointer; background: transparent; border: 2px solid #1F2A3A; color: #1F2A3A; padding: 12px 20px; font-weight: 700; font-size: 15px; border-radius: 4px;">요원 명부 보기</button>
-          </div>
-        </div>
+<section id="grudge" aria-label="원념이 업괴가 되는 과정">
+  <div class="stage" id="stage">
+    <div class="gauge led"><span>원념 농도</span><i><b id="gb"></b></i><span id="gp">0%</span></div>
+    <div class="pile" id="pile" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="copy" id="copy">
+        <div class="on"><span class="tag">원념</span><h3>처음에는<br>말뿐입니다</h3><p>늦었다, 불친절하다, 세금이 아깝다. 한 직업을 향해 던져진 말은 사라지지 않고 그 자리에 쌓입니다. 아래로 내려가 보세요.</p></div>
+        <div><span class="tag">하급</span><h3>찌꺼기가<br>기어 다닙니다</h3><p>쌓인 말이 그 직업의 물건을 달고 움직이기 시작합니다. 말은 통하지 않고 우스꽝스럽습니다. 요원 혼자서도 치울 수 있습니다.</p></div>
+        <div><span class="tag">중급</span><h3>텅 빈 제복이<br>일어섭니다</h3><p>어린아이만 한 제복이 들은 비난을 그대로 되풀이합니다. 이때부터 그 직업의 규칙이 법칙이 되고, 어긴 사람은 다치거나 사라집니다.</p></div>
+        <div><span class="tag r">특급</span><h3>사람의 말을<br>합니다</h3><p>비난을 삼켜 온 당사자의 억울함이 엉기면 사람의 형상과 목소리를 얻습니다. 요원들도 기록으로만 본 존재입니다. 사진은 전부 판독 불가입니다.</p></div>
       </div>
-      <div style="flex: 1 1 300px; min-width: 0; display: flex; align-items: flex-start; justify-content: center;">
-        <img src="images/산업재해/표지.webp" alt="산업재해 표지, 피 묻은 인주함을 든 도인영 주무관의 옆모습" style="width: 100%; max-width: 400px; aspect-ratio: 832 / 1216; object-fit: cover; display: block; border-radius: 6px; box-shadow: 0 3px 0 #5E6B66; background: #1F2A3A;">
-      </div>
-    </div>
-  </section>
-
-  <section id="tiers" data-page="tiers" style="display: none; background: #E8EFEA; padding: 80px 24px;">
-    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px;">
-      <div style="display: flex; flex-direction: column; gap: 12px; max-width: 680px;">
-        <h2 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 44px;">업괴 등급</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4A55;">원념은 시민이 그 직업에 품은 원망과 비난이고, 사념은 그 직업 당사자가 삼켜 온 분노와 억울함이다. 원념이 짙을수록, 사념이 섞일수록 업괴는 사람을 닮아 간다.</p>
-      </div>
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
-        <article style="display: flex; flex-direction: column; gap: 16px;">
-          <div style="display: flex; align-items: center; gap: 18px;">
-            <svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="안내 표지"><rect x="2" y="2" width="72" height="72" rx="6" fill="#2F8A57"></rect><circle cx="38" cy="26" r="7" fill="#FFFFFF"></circle><rect x="32" y="37" width="12" height="26" rx="3" fill="#FFFFFF"></rect></svg>
-            <div><h3 style="margin: 0; font-size: 26px; font-weight: 700;">하급</h3><span style="font-size: 15px; color: #2F6E4A; font-weight: 500;">원념의 찌꺼기</span></div>
-          </div>
-          <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #3B4A55;">형체가 덜 뭉친 생물형이다. 말은 통하지 않고, 떼로 몰려다니지만 요원 혼자서도 처리할 수 있다. 방치하면 원념을 먹고 중급으로 자란다.</p>
-          <figure style="margin: 0; position: relative; aspect-ratio: 4 / 3; background: #D6E2DA; border-radius: 4px; overflow: hidden;"><img src="images/산업재해/하급.webp" alt="교회 바닥에 쏟아진 헌금 자루 위로 동전 등딱지를 단 검은 딱정벌레 떼가 기어 다닌다" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: rgba(20,26,34,0.72); color: #E8EFEA; font-size: 13px;">교회 업장 하급, 헌금 딱정벌레</figcaption></figure>
-        </article>
-        <article style="display: flex; flex-direction: column; gap: 16px;">
-          <div style="display: flex; align-items: center; gap: 18px;">
-            <svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="경고 표지"><polygon points="38,4 74,70 2,70" fill="#F2C230" stroke="#1F2A3A" stroke-width="4" stroke-linejoin="round"></polygon><rect x="34.5" y="26" width="7" height="24" fill="#1F2A3A"></rect><rect x="34.5" y="55" width="7" height="7" fill="#1F2A3A"></rect></svg>
-            <div><h3 style="margin: 0; font-size: 26px; font-weight: 700;">중급</h3><span style="font-size: 15px; color: #7A5A00; font-weight: 500;">원념</span></div>
-          </div>
-          <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #3B4A55;">시민이 그 직업을 볼 때 떠올리는 사물로 뭉친 형체다. 들은 비난 단어를 되풀이할 뿐, 대화는 되지 않는다. 업장 규칙이 강하게 작동하고, 근처를 지나던 사람까지 끌어들인다.</p>
-          <figure style="margin: 0; position: relative; aspect-ratio: 4 / 3; background: #D6E2DA; border-radius: 4px; overflow: hidden;"><img src="images/산업재해/중급.webp" alt="불타는 아파트 앞, 소방 호스에 칭칭 감긴 텅 빈 방화복이 검은 원념을 흘리며 서 있다" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: rgba(20,26,34,0.72); color: #E8EFEA; font-size: 13px;">소방서 업장 중급, 빈 방화복</figcaption></figure>
-        </article>
-        <article style="display: flex; flex-direction: column; gap: 16px;">
-          <div style="display: flex; align-items: center; gap: 18px;">
-            <svg width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="금지 표지"><circle cx="38" cy="38" r="33" fill="#FFFFFF" stroke="#C62828" stroke-width="9"></circle><line x1="16" y1="16" x2="60" y2="60" stroke="#C62828" stroke-width="9"></line></svg>
-            <div><h3 style="margin: 0; font-size: 26px; font-weight: 700;">특급</h3><span style="font-size: 15px; color: #B3261E; font-weight: 500;">원념과 사념</span></div>
-          </div>
-          <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #3B4A55;">당사자의 감정이 섞여 비로소 사람의 형상과 말을 얻는다. 말이 통하니 사념의 사연을 캐물을 수도, 풀어 줄 수도 있다. 다만 말이 통한다고 대화가 되는 건 아니다. 끝까지 방치하면 그 지역에서 그 일을 하려는 사람이 사라진다.</p>
-          <figure style="margin: 0; position: relative; aspect-ratio: 4 / 3; background: #24302E; border-radius: 4px; overflow: hidden;"><img src="images/산업재해/HS특급.webp" alt="판독할 수 없게 흐려진 특급 개체 기록 사진" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;"><figcaption style="position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: rgba(20,26,34,0.72); color: #E8EFEA; font-size: 13px;">특급 개체 기록, 열람 제한</figcaption></figure>
-        </article>
+      <div class="frame" id="frame">
+        <div class="none led">형체 없음</div>
+        <img src="images/산업재해/하급.webp" alt="하급 업괴 기록 사진" loading="lazy">
+        <img src="images/산업재해/중급.webp" alt="중급 업괴 기록 사진" loading="lazy">
+        <img src="images/산업재해/HS특급.webp" alt="특급 업괴 기록 사진, 판독 불가" loading="lazy">
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-
-  <section id="map" data-page="map" style="display: none; background: #C3D1C8; padding: 80px 24px;">
-    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px;">
-      <div style="display: flex; flex-direction: column; gap: 10px;">
-        <h2 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 44px;">업장 지도</h2>
-        <p style="margin: 0; font-size: 16px; color: #3B4A55;">표시를 눌러 업장 기록을 열람하세요.</p>
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
-        <div style="flex: 999 1 620px; min-width: 0; position: relative; aspect-ratio: 1216 / 832; margin-top: 12px;">
-          <img src="images/산업재해/지도.webp" alt="강이 둘러싼 도시를 내려다본 지도" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 6px; box-shadow: 0 2px 0 #5E6B66;">
-          <div id="pins" style="position: absolute; inset: 0;"></div>
-        </div>
-        <aside aria-live="polite" style="flex: 1 1 300px; min-width: 0; max-width: 380px; background: #FFFFFF; border-radius: 2px; box-shadow: 0 3px 0 #5E6B66; display: flex; flex-direction: column;">
-          <figure style="margin: 0; position: relative; aspect-ratio: 1 / 1; background: #1F2A3A; overflow: hidden; border-radius: 2px 2px 0 0;">
-            <img id="sel-img" src="" alt="특급 개체 기록 사진, 판독 불가" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;">
-            <figcaption style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 14px; background: rgba(20,26,34,0.78); color: #E8EFEA; font-size: 13px;"><span style="font-weight: 700;">특급 개체 기록</span><span style="color: #F2A8A0;"><span data-sel="cap"></span></span></figcaption>
-          </figure>
-          <div style="border-bottom: 2px dashed #9AA8A1; padding: 22px 24px; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center;">
-            <span style="font-size: 14px; color: #5E6B66;">업장 기록 번호</span>
-            <span style="font-family: 'Black Han Sans', sans-serif; font-size: 64px; line-height: 1; color: #1F2A3A;"><span data-sel="no"></span></span>
-            <span style="font-size: 22px; font-weight: 700;"><span data-sel="name"></span> 업장</span>
-          </div>
-          <dl style="margin: 0; padding: 20px 24px 24px; display: grid; grid-template-columns: 52px 1fr; gap: 12px 12px; font-size: 14px; line-height: 1.65;">
-            <dt style="font-weight: 700; color: #5E6B66;">직업</dt><dd style="margin: 0;"><span data-sel="job"></span></dd>
-            <dt style="font-weight: 700; color: #5E6B66;">원념</dt><dd style="margin: 0;"><span data-sel="wonnyeom"></span></dd>
-            <dt style="font-weight: 700; color: #5E6B66;">사념</dt><dd style="margin: 0;"><span data-sel="sanyeom"></span></dd>
-            <dt style="font-weight: 700; color: #5E6B66;">규칙</dt><dd style="margin: 0;"><span data-sel="rule"></span></dd>
-            <dt style="font-weight: 700; color: #5E6B66;">상태</dt><dd style="margin: 0; font-weight: 700; color: #B3261E;"><span data-sel="status"></span></dd>
-          </dl>
-          <div style="border-top: 2px dashed #9AA8A1; padding: 18px 24px 24px; display: flex; flex-direction: column; gap: 10px;">
-            <span style="font-size: 14px; font-weight: 700; color: #5E6B66;">출현 기록</span>
-            <div style="display: flex; gap: 10px; align-items: center; font-size: 14px;"><span style="width: 12px; height: 12px; flex: none; border-radius: 2px; background: #2F8A57;"></span><span style="width: 36px; flex: none; font-weight: 700;">하급</span><span><span data-sel="low"></span></span></div>
-            <div style="display: flex; gap: 10px; align-items: center; font-size: 14px;"><span style="width: 12px; height: 12px; flex: none; border-radius: 2px; background: #F2C230;"></span><span style="width: 36px; flex: none; font-weight: 700;">중급</span><span><span data-sel="mid"></span></span></div>
-            <div style="display: flex; gap: 10px; align-items: center; font-size: 14px;"><span style="width: 12px; height: 12px; flex: none; border-radius: 50%; background: #C62828;"></span><span style="width: 36px; flex: none; font-weight: 700;">특급</span><span><span data-sel="high"></span></span></div>
-          </div>
-        </aside>
-      </div>
+<section id="sites" class="sec">
+  <div class="wrap">
+    <p class="kick led">업장 기록 열람</p>
+    <h2>규칙이 법이 되는<br>여섯 곳</h2>
+    <p class="lead">업괴가 만든 영역을 업장이라고 부릅니다. 지도의 표시를 눌러 기록을 여세요.</p>
+    <div class="sites">
+      <div class="map" id="map"><img src="images/산업재해/지도.webp" alt="업장 지도" width="1216" height="832" loading="lazy"></div>
+      <div class="rec" id="rec" aria-live="polite"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="power" data-page="org" style="display: none; padding: 72px 24px 8px;">
-    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px; align-items: center;">
-      <h2 style="flex: 1 1 380px; margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: clamp(40px, 5vw, 60px); line-height: 1.2;">원념이 업괴를 낳고,<br>긍지가 그것을 벤다.</h2>
-      <div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 18px; font-size: 16px; line-height: 1.85; color: #3B4A55; max-width: 600px;">
-        <p style="margin: 0;">한 직업에 오래 몸담고 그 일을 진심으로 해 온 사람에게, 드물게 긍지가 힘으로 깨어난다. 긍지를 깨운 사람의 손에서는 그 직업의 도구가 무기가 되고, 몸에 밴 동작이 기술이 된다.</p>
-        <p style="margin: 0;">같은 직업의 업괴에게는 특히 강하고 다른 직업에는 덜 통한다. 그래서 요원은 늘 팀으로 움직인다. 다만 긍지를 쓸수록 그 직업의 피로가 몸에 쌓이고, 무리한 요원은 끝내 자기 자신이 산업재해의 피해자가 된다.</p>
-      </div>
-    </div>
-  </section>
-  <section id="org" data-page="org" style="display: none; padding: 56px 24px 96px;">
-    <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px;">
-      <div style="display: flex; flex-direction: column; gap: 10px; max-width: 680px;">
-        <h2 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: 44px;">요원 명부</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #3B4A55;">특수산업재해조사과는 과장을 포함해 여섯 명뿐인 작은 부서로, 본청 지하 2층에 있다. 9급 수습 주무관으로 갓 임용된 {user}가 일곱 번째다.</p>
-      </div>
-      <article style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); max-width: 920px; background: #1F2A3A; color: #E8EFEA; border-radius: 8px; overflow: hidden;">
-        <img src="images/산업재해/HJ.webp" alt="한정우 과장 프로필" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; background: #3A4744;">
-        <div style="padding: clamp(24px, 4vw, 48px); display: flex; flex-direction: column; justify-content: center; gap: 12px;">
-          <span style="font-size: 15px; color: #C3D1C8;">과장</span>
-          <h3 style="margin: 0; font-family: 'Black Han Sans', sans-serif; font-weight: 400; font-size: clamp(36px, 5vw, 52px);">한정우</h3>
-          <p style="margin: 0; font-size: 17px; line-height: 1.8; color: #C3D1C8; max-width: 460px;">소방관 출신. 긍지 '진압'은 업장 하나를 통째로 꺼 버린다고 하지만, 오래전부터 봉인 중이다. 목의 흉터와 그을린 배지에 대해서는 묻는 사람이 없다.</p>
-        </div>
-      </article>
-      <ul id="members" style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 24px;">
-        
-      </ul>
-    </div>
-  </section>
+<section id="agents" class="sec">
+  <div class="wrap">
+    <p class="kick led">요원 명부</p>
+    <h2>전직이<br>무기가 됩니다</h2>
+    <p class="lead">한 가지 일을 오래, 진심으로 해 온 사람에게 드물게 깨어나는 힘을 긍지라고 부릅니다. 쓸수록 그 직업의 피로가 몸에 쌓입니다.</p>
+    <div class="agents" id="ag"></div>
+  </div>
+</section>
 
-  <footer style="background: #1F2A3A; color: #C3D1C8;">
-    <div style="max-width: 1240px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 14px;">
-      <span>이 문서는 특수산업재해조사과 내부 열람용입니다.</span>
-      <span>크랙 스토리 『산업재해』</span>
+<section id="form" class="sec">
+  <div class="wrap desk">
+    <div>
+      <p class="kick led">신규 임용자 제출 서류</p>
+      <h2>당신은<br>무슨 일을<br>했습니까</h2>
+      <p class="lead">전에 하던 일이 당신의 긍지가 됩니다. 적어서 접수하면 크랙 첫 채팅에 그대로 붙여 넣을 수 있습니다.</p>
     </div>
-  </footer>
+    <form class="paper" id="f" onsubmit="return submitForm(event)">
+      <div class="stamp" id="stamp">접수</div>
+      <h3>긍지 신고서</h3>
+      <div class="sub">특수산업재해조사과 제1호 서식</div>
+      <label><span>이전 직업</span><input name="job" placeholder="예: 택배 기사" required maxlength="20"></label>
+      <label><span>경력</span><input name="yr" placeholder="예: 6년" maxlength="10"></label>
+      <label><span>나이</span><input name="age" placeholder="예: 29" maxlength="6"></label>
+      <label><span>긍지</span><input name="pr" placeholder="비워 두면 직업에 맞춰 정해집니다" maxlength="30"></label>
+      <div class="row"><button class="btn" type="submit">접수하기</button><span class="msg" id="msg">빈칸으로 내시면 반려예요.</span></div>
+      <div class="out" id="out"></div>
+    </form>
+  </div>
+</section>
 
-</div>
+<section id="go">
+  <div class="stripe" style="margin-bottom:120px"></div>
+  <div class="wrap">
+    <h2>첫 점검은<br>병원입니다</h2>
+    <p>사수가 기다리고 있습니다. 서류는 가면서 적으셔도 됩니다.</p>
+    <a class="btn" id="crack" href="https://crack.wrtn.ai/">크랙에서 출근하기</a>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>이 문서는 특수산업재해조사과 내부 열람용입니다.</span><span>크랙 스토리 『산업재해』</span></div></footer>
 
 <script>
+var CRACK_URL=''; // 크랙 스토리 주소를 넣으면 '크랙에서 출근하기' 버튼이 그 주소로 연결됩니다
+if(CRACK_URL)document.getElementById('crack').href=CRACK_URL;
 var P='images/산업재해/';
-var data=[
- {id:'hospital',no:'01',name:'병원',job:'간호사',x:68,y:68,img:'HS특급',cap:'판독 불가',wonnyeom:'늦장, 불친절, 간호사 주제에',sanyeom:'밤샘 교대, ███████',rule:'호출벨이 울리면 반드시 응답할 것.',status:'징후 관찰 중',low:'상시 출현',mid:'출현 증가',high:'기록상 존재, 현 개체 미확인'},
- {id:'church',no:'02',name:'교회',job:'목회자',x:54,y:12,img:'CH특급',cap:'판독 불가',wonnyeom:'사이비, 헌금 강요, 강압 전도',sanyeom:'실적 압박, ███████',rule:'아멘을 따라 하지 않으면 다음 전도 대상이 된다.',status:'정기 점검',low:'상시 출현',mid:'출현 기록 있음',high:'기록상 존재, 현 개체 미확인'},
- {id:'police',no:'03',name:'경찰서',job:'경찰',x:66,y:34,img:'PO특급',cap:'판독 불가',wonnyeom:'늦장 출동, 세금 도둑, 짭새',sanyeom:'도착해도 늦었다는 말, ███████',rule:'사이렌이 멈추면 뒤돌아보지 말 것.',status:'정기 점검',low:'상시 출현',mid:'자주 출현',high:'기록상 존재, 현 개체 미확인'},
- {id:'cleaner',no:'04',name:'길거리',job:'환경미화원',x:22,y:57,img:'ST특급',cap:'판독 불가',wonnyeom:'냄새, 시끄럽다, 더럽다',sanyeom:'투명 인간 취급, ███████',rule:'███████████',status:'열람 제한',low:'매일 새벽 출현',mid:'출현 기록 있음',high:'기록상 존재, 현 개체 미확인'},
- {id:'teacher',no:'05',name:'학교',job:'교사',x:58,y:53,img:'SC특급',cap:'판독 불가',wonnyeom:'선생 주제에, 아동학대, 민원',sanyeom:'밤 11시의 연락, ███████',rule:'종이 울리기 전 교실을 나가지 말 것.',status:'정기 점검',low:'상시 출현',mid:'자주 출현',high:'기록상 존재, 현 개체 미확인'},
- {id:'fire',no:'06',name:'소방서',job:'소방관',x:79,y:56,img:'FS특급',cap:'열람 제한',wonnyeom:'늦장, 세금 도둑, 무능',sanyeom:'███████████',rule:'부르는 목소리에 대답하지 말 것.',status:'과장 직할',low:'상시 출현',mid:'출현 기록 있음',high:'마지막 공식 기록'}
-];
-var members=[
- {code:'DY',name:'도인영 주무관',role:'민원실 공무원 출신, {user}의 사수',power:'반려. 도장을 찍은 업장 규칙 한 줄의 효력을 정지시킨다.'},
- {code:'NJ',name:'남지현 주무관',role:'변호사 출신, 최고참',power:'신문. 말이 통하는 업괴에게 세 가지를 물으면, 업괴는 거짓 없이 답해야 한다.'},
- {code:'MH',name:'문하늘 주무관',role:'웹소설 작가 출신, 기록 담당',power:'설정 추가. 노트북에 쓴 문장을 업장 안에 잠깐 실현한다.'},
- {code:'BS',name:'백승아 주무관',role:'게임 운영자 출신',power:'밴 해머. 맞은 대상을 잠깐 정지시킨다.'},
- {code:'MJ',name:'마준호 주무관',role:'배달 라이더 출신',power:'배송. 주소를 아는 곳이면 아무 문이나 열어 그곳의 문과 잇는다. 사람도 실어 나른다.'}
-];
-var picked='hospital';
-function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function renderPins(){
-  document.getElementById('pins').innerHTML=data.map(function(d){
-    var on=d.id===picked,bg=on?'#1F2A3A':'#F4F8F5',fg=on?'#F4F8F5':'#1F2A3A';
-    return '<button onclick="pick(\''+d.id+'\')" aria-label="'+d.name+' 업장 기록 열기" aria-pressed="'+on+'" style="position:absolute;left:'+d.x+'%;top:'+d.y+'%;transform:translate(-50%,-100%);border:none;background:transparent;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;gap:2px;">'+
-      '<span style="font-size:13px;font-weight:700;color:'+fg+';background:'+bg+';padding:3px 8px;border-radius:3px;white-space:nowrap;box-shadow:0 1px 2px rgba(31,42,58,0.35);">'+d.name+'</span>'+
-      '<span style="width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid '+bg+';"></span></button>';
-  }).join('');
-  var s=data.filter(function(d){return d.id===picked;})[0];
-  document.getElementById('sel-img').src=P+s.img+'.webp';
-  document.querySelectorAll('[data-sel]').forEach(function(el){el.textContent=s[el.getAttribute('data-sel')];});
-}
-function pick(id){picked=id;renderPins();}
-document.getElementById('members').innerHTML=members.map(function(m){
-  return '<li style="background:#F4F8F5;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 0 #9AA8A1;border-top:8px solid #2B5C9E;">'+
-   '<img src="'+P+m.code+'.webp" alt="'+esc(m.name)+' 프로필" loading="lazy" style="width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#C3D1C8;">'+
-   '<div style="padding:18px 20px 22px;display:flex;flex-direction:column;gap:4px;"><span style="font-size:21px;font-weight:700;">'+esc(m.name)+'</span>'+
-   '<span style="font-size:14px;color:#5E6B66;">'+esc(m.role)+'</span>'+
-   '<span style="font-size:15px;line-height:1.6;color:#1F2A3A;margin-top:8px;">'+esc(m.power)+'</span></div></li>';
-}).join('');
-function go(k,noScroll){
-  document.querySelectorAll('[data-page]').forEach(function(el){el.style.display=el.getAttribute('data-page')===k?'block':'none';});
-  document.querySelectorAll('nav [data-nav]').forEach(function(b){var on=b.getAttribute('data-nav')===k;b.style.background=on?'#3A4744':'transparent';b.style.color=on?'#F2C230':'#E8EFEA';if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
-  if(location.hash!=='#'+k){try{history.replaceState(null,'','#'+k);}catch(e){}}
-  if(!noScroll)window.scrollTo(0,0);
-}
-renderPins();
-var h=(location.hash||'').slice(1);
-go(['home','tiers','map','org'].indexOf(h)>=0?h:'home',true);
-window.addEventListener('hashchange',function(){var k=(location.hash||'').slice(1);if(['home','tiers','map','org'].indexOf(k)>=0)go(k);});
+var $=function(s){return document.querySelector(s)};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 
+/* 전광판 */
+var T=['<b>경보</b> 병원 업장 징후 관찰 중','전 업장 정기 현장 점검 진행 중','경찰서 업장 중급 출현 기록','<b>열람 제한</b> 특급 개체 기록','신규 임용자 1명 발령'];
+var th=T.map(function(t){return '<span>'+t+'</span>'}).join('');$('#tick').innerHTML=th+th+th+th;
+
+/* 소리 */
+var AC=null,sndOn=false;
+function tone(f,d,type,vol){if(!sndOn)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.type=type||'square';o.frequency.value=f;g.gain.setValueAtTime(vol||.05,AC.currentTime);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function blip(){tone(880,.07)}
+function thud(){tone(70,.25,'sine',.35)}
+function alarm(){tone(620,.22,'sawtooth',.05);setTimeout(function(){tone(470,.3,'sawtooth',.05)},230)}
+$('#snd').onclick=function(){sndOn=!sndOn;this.setAttribute('aria-pressed',sndOn);this.textContent=sndOn?'경보음 켜짐':'경보음 꺼짐';blip()};
+
+/* 원념 장면 */
+var W=['늦장','불친절','세금 도둑','간호사 주제에','사이비','헌금 강요','짭새','늦장 출동','냄새','시끄럽다','더럽다','선생 주제에','아동학대','민원','무능','강압 전도'];
+var seed=7;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+var N=70,pile=$('#pile'),ph='';
+for(var i=0;i<N;i++){var row=Math.floor(i/14),col=i%14;var x=col*7.4+rnd()*4-3,y=row*5.6+rnd()*2.5-1,sz=20+rnd()*30|0,r=(rnd()*26-13).toFixed(1);
+ ph+='<span style="left:'+x.toFixed(1)+'%;bottom:'+y.toFixed(1)+'vh;--s:'+sz+';--r:'+r+'deg">'+W[(i*5+row)%W.length]+'</span>'}
+pile.innerHTML=ph;
+var words=[].slice.call(pile.children),copies=[].slice.call($('#copy').children),imgs=[].slice.call(document.querySelectorAll('#frame img')),stage=$('#stage'),g=$('#grudge'),curS=-1;
+var navs=[].slice.call(document.querySelectorAll('nav a')),secs=navs.map(function(a){return $(a.getAttribute('href'))});
+function onScroll(){
+  var y=window.scrollY,vh=window.innerHeight,dh=document.documentElement.scrollHeight-vh;
+  $('#bar').style.width=(dh>0?y/dh*100:0)+'%';
+  var p=Math.max(0,Math.min(1,(y-g.offsetTop)/(g.offsetHeight-vh)));
+  var k=Math.floor(p*1.08*N);for(var i=0;i<N;i++)words[i].classList.toggle('in',i<k);
+  $('#gb').style.width=(p*100)+'%';$('#gp').textContent=Math.round(p*100)+'%';
+  var s=p<.24?0:p<.5?1:p<.76?2:3;
+  if(s!==curS){curS=s;copies.forEach(function(c,i){c.classList.toggle('on',i===s)});imgs.forEach(function(m,i){m.classList.toggle('on',i===s-1)});
+    $('#frame .none').style.opacity=s?0:1;stage.className='stage s'+s;if(s===3)alarm();else if(s)blip()}
+  var cur=-1;secs.forEach(function(sc,i){if(sc&&y>=sc.offsetTop-vh*.4)cur=i});navs.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+}
+window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);
+
+/* 업장 */
+var data=[
+ {id:'hospital',no:'01',name:'병원',job:'간호사',x:68,y:68,img:'HS특급',won:['늦장','불친절','간호사 주제에'],rule:'호출벨이 울리면 응답할 것',status:'징후 관찰 중',high:'기록상 존재, 현 개체 미확인'},
+ {id:'church',no:'02',name:'교회',job:'목회자',x:54,y:12,img:'CH특급',won:['사이비','헌금 강요','강압 전도'],rule:'아멘을 따라 하지 않으면 다음 전도 대상이 됨',status:'정기 점검',high:'기록상 존재, 현 개체 미확인'},
+ {id:'police',no:'03',name:'경찰서',job:'경찰',x:66,y:34,img:'PO특급',won:['늦장 출동','세금 도둑','짭새'],rule:'사이렌이 멈추면 뒤돌아보지 말 것',status:'정기 점검',high:'기록상 존재, 현 개체 미확인'},
+ {id:'street',no:'04',name:'길거리',job:'환경미화원',x:22,y:57,img:'ST특급',won:['냄새','시끄럽다','더럽다'],rule:'새벽에 버려진 봉투를 밟지 말 것',status:'정기 점검',high:'기록상 존재, 현 개체 미확인'},
+ {id:'school',no:'05',name:'학교',job:'교사',x:58,y:53,img:'SC특급',won:['선생 주제에','아동학대','민원'],rule:'종이 울리기 전 교실을 나가지 말 것',status:'정기 점검',high:'기록상 존재, 현 개체 미확인'},
+ {id:'fire',no:'06',name:'소방서',job:'소방관',x:79,y:56,img:'FS특급',won:['늦장','세금 도둑','무능'],rule:'부르는 목소리에 대답하지 말 것',status:'과장 직할',high:'마지막 공식 기록'}
+];
+var picked='hospital',map=$('#map');
+data.forEach(function(d){var b=document.createElement('button');b.className='pin';b.style.left=d.x+'%';b.style.top=d.y+'%';b.setAttribute('aria-label',d.name+' 업장 기록 열기');b.innerHTML='<i></i><span>'+d.name+'</span>';b.onclick=function(){picked=d.id;renderSite();blip()};d.el=b;map.appendChild(b)});
+function renderSite(){var d=data.filter(function(x){return x.id===picked})[0];data.forEach(function(x){x.el.classList.toggle('on',x===d);x.el.setAttribute('aria-pressed',x===d)});
+ $('#rec').innerHTML='<div class="no led">업장 기록 '+d.no+' / 06</div><div class="nm eul">'+d.name+'</div><div class="job">'+d.job+'의 업장</div>'+
+ '<div class="plate"><small>업장 규칙</small><b>'+esc(d.rule)+'</b></div>'+
+ '<dl><dt>원념</dt><dd class="chips">'+d.won.map(function(w){return '<span>'+w+'</span>'}).join('')+'</dd><dt>사념</dt><dd>███████ <span style="color:var(--dim);font-size:14px">직접 들어야 압니다</span></dd><dt>상태</dt><dd>'+d.status+'</dd></dl>'+
+ '<div class="shot"><img src="'+P+d.img+'.webp" alt="'+d.name+' 특급 기록 사진, 판독 불가"><div><b class="led">특급 개체 기록 / 판독 불가</b>'+d.high+'</div></div>'}
+renderSite();
+
+/* 요원 */
+var ag=[
+ {c:'DY',n:'도인영',r:'31세 주무관, 당신의 사수 / 전직 민원 창구 7년',q:'“빈칸으로 내시면 반려예요.”',p:'반려',e:'도장을 찍은 업장 규칙 한 줄의 효력을 멈춘다',k:'찍을수록 손목이 굳고 민원인 목소리가 들린다'},
+ {c:'NJ',n:'남지현',r:'34세 주무관, 최고참 / 전직 변호사',q:'“신입, 질문은 세 개뿐이야. 아껴 써야겠지?”',p:'신문',e:'말이 통하는 업괴에게 세 가지를 물으면 거짓 없는 답이 돌아온다',k:'물을 때마다 그 업괴의 원념을 같이 듣는다'},
+ {c:'MH',n:'문하늘',r:'29세 주무관, 기록 담당 / 전직 웹소설 작가',q:'“잠깐만요, 이거 완전 소재인데… 아, 마감.”',p:'설정 추가',e:'노트북에 쓴 문장이 업장 안에서 잠깐 현실이 된다',k:'길게 쓸수록 잠과 체력이 깎인다'},
+ {c:'BS',n:'백승아',r:'27세 주무관 / 전직 게임 운영자',q:'“몹 젠 됐네. 레이드 가냐.”',p:'밴 해머',e:'픽셀 망치에 맞은 대상이 잠깐 멈춘다',k:'휘두를수록 머릿속에 욕설 채팅이 쌓인다'},
+ {c:'MJ',n:'마준호',r:'25세 주무관 / 전직 배달 라이더',q:'“주소만 불러. 문은 내가 여니까.”',p:'배송',e:'주소를 아는 곳이면 아무 문이나 그곳과 잇는다',k:'이은 거리만큼 다리에 피로가 쌓인다'},
+ {c:'HJ',n:'한정우',r:'54세 과장 / 전직 소방관',q:'“다치지만 말게. 나머지는 내가 어떻게든 하지.”',p:'진압',e:'업장을 통째로 끈다고 전해진다',k:'오래전부터 쓰지 않는다. 이유는 묻는 사람이 없다'}
+];
+var agc=$('#ag'),agSel=0;
+ag.forEach(function(a,i){var b=document.createElement('button');b.className='ag';b.style.backgroundImage='url("'+P+a.c+'.webp")';b.setAttribute('aria-label',a.n+' 기록 펼치기');
+ b.innerHTML='<span class="v">'+a.n+'</span><div class="in"><div class="q">'+a.q+'</div><div class="n">'+a.n+'</div><div class="r">'+a.r+'</div><div class="p"><span>긍지</span><div><b>'+a.p+'</b>. '+a.e+'</div><span>대가</span><div>'+a.k+'</div></div></div>';
+ b.onclick=function(){if(agSel!==i){agSel=i;renderAg();blip()}};b.onmouseenter=function(){if(window.matchMedia('(hover:hover) and (min-width:861px)').matches&&agSel!==i){agSel=i;renderAg()}};a.el=b;agc.appendChild(b)});
+function renderAg(){ag.forEach(function(a,i){a.el.classList.toggle('on',i===agSel);a.el.setAttribute('aria-expanded',i===agSel)})}
+renderAg();
+
+/* 신고서 */
+function submitForm(e){e.preventDefault();var f=e.target,job=f.job.value.trim();if(!job){$('#msg').textContent='이전 직업이 비어 있어요. 반려예요.';return false}
+ var txt='(긍지 신고서 작성) 이전 직업: '+job+' / 경력: '+(f.yr.value.trim()||'')+' / 나이: '+(f.age.value.trim()||'')+' / 긍지(비우면 자동): '+f.pr.value.trim();
+ var st=$('#stamp');st.classList.remove('hit');void st.offsetWidth;st.classList.add('hit');thud();
+ var o=$('#out');o.style.display='block';o.textContent=txt;
+ var done=function(ok){$('#msg').textContent=ok?'접수됐어요. 복사해 뒀으니 크랙 첫 채팅에 붙여 넣으세요.':'접수됐어요. 아래 문장을 복사해 크랙 첫 채팅에 붙여 넣으세요.'};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});else done(false);
+ return false}
+onScroll();
 </script>
 </body>
 </html>
